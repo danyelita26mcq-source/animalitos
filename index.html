@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐶 Veterinaria & Grooming - Amigo Fiel</title>
+    <link rel="stylesheet" href="css/style.css">
+    </head>
+<body>
+    <header class="main-header">
+        <div class="header-content">
+            <i class="fas fa-paw icon-large"></i>
+            <h1>Clínica Veterinaria "figaro"</h1>
+            <nav>
+                <a href="#tab-registro"><i class="fas fa-user-plus"></i> Registro</a>
+                <a href="#tab-tienda"><i class="fas fa-shopping-bag"></i> Tienda</a>
+                <a href="#tab-servicios"><i class="fas fa-calendar-check"></i> Citas/Carrito</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-tabs">
+        
+        <section class="content-panel active" id="tab-registro">
+            <div class="card-modern">
+                <h2><i class="fas fa-id-card-alt"></i> Nuevo Cliente y Paciente</h2>
+                <form id="form-registro" class="form-grid">
+                    <fieldset class="owner-info">
+                        <legend>Datos del Dueño</legend>
+                        <label for="reg-nombre"><i class="fas fa-user"></i> Nombre Completo:</label>
+                        <input id="reg-nombre" type="text" required>
+
+                        <label for="reg-celular"><i class="fas fa-mobile-alt"></i> Celular (591xxxxxxx):</label>
+                        <input id="reg-celular" type="text" pattern="591[67]\d{7}" title="Formato: 591 seguido de 7 o 6 y 7 dígitos más." required>
+                        
+                        <label for="reg-email"><i class="fas fa-envelope"></i> Correo Electrónico:</label>
+                        <input id="reg-email" type="email" required>
+                    </fieldset>
+
+                    <fieldset class="pet-info">
+                        <legend>Datos del Paciente</legend>
+                        <label for="reg-mascota"><i class="fas fa-dog"></i> Nombre del Paciente:</label>
+                        <input id="reg-mascota" type="text" required>
+                        
+                        <label for="reg-tipo"><i class="fas fa-th-list"></i> Especie:</label>
+                        <select id="reg-tipo">
+                            <option value="Perro">Perro</option>
+                            <option value="Gato">Gato</option>
+                            <option value="Otro">Otro Pequeño</option>
+                        </select>
+                    </fieldset>
+
+                    <button type="submit" id="btn-registrar" class="btn-primary-full"><i class="fas fa-check-circle"></i> Completar Registro</button>
+                    <p id="msg-registro" class="alert-message"></p>
+                </form>
+            </div>
+        </section>
+
+        <section class="content-panel" id="tab-tienda">
+            <div class="card-modern">
+                <h2><i class="fas fa-store"></i> Nuestra Tienda de Artículos Premium</h2>
+                <p>Alimentos balanceados, juguetes y accesorios de alta calidad.</p>
+                <div id="lista-productos" class="product-catalog-grid">
+                    </div>
+            </div>
+        </section>
+
+        <section class="content-panel" id="tab-servicios">
+            <div class="card-modern service-layout">
+                <div class="appointment-section">
+                    <h3><i class="fas fa-calendar-alt"></i> Agendar Servicio</h3>
+                    <div class="form-inline">
+                        <label for="cita-paciente">Paciente:</label>
+                        <input id="cita-paciente" type="text" placeholder="Nombre de la mascota" required>
+                    </div>
+
+                    <div class="form-inline">
+                        <label for="cita-servicio">Servicio a Reservar:</label>
+                        <select id="cita-servicio">
+                            <option value="Consulta Veterinaria (30 min)">Consulta Veterinaria (30 min) - **150 Bs**</option>
+                            <option value="Corte de Pelo (60 min)">Corte de Pelo Estilizado (60 min) - **80 Bs**</option>
+                            <option value="Baño Sanitario (45 min)">Baño & Limpieza Sanitaria (45 min) - **50 Bs**</option>
+                        </select>
+                    </div>
+                    
+                    <label for="cita-fecha"><i class="fas fa-clock"></i> Seleccionar Fecha y Hora:</label>
+                    <input id="cita-fecha" type="datetime-local" required>
+
+                    <button onclick="agendarNuevaCita()" class="btn-secondary"><i class="fas fa-handshake"></i> Reservar Cita</button>
+                    <p id="msg-cita" class="alert-message"></p>
+                </div>
+
+                <div class="cart-section">
+                    <h3><i class="fas fa-shopping-cart"></i> Resumen de Compra</h3>
+                    <ul id="items-carrito" class="cart-list">
+                        </ul>
+                    <hr>
+                    <p class="total-summary">Total a Pagar: <span id="total-compra">0.00</span> Bs</p>
+                    <button onclick="procesarPago()" class="btn-primary"><i class="fas fa-credit-card"></i> Proceder al Pago</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p><i class="fas fa-code-branch"></i> &copy; 2025 Amigo Fiel. Cuidado y Estilo para tu mejor amigo.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+       
+        document.querySelectorAll('.main-header nav a').forEach(tab => {
+            tab.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.content-panel').forEach(panel => panel.classList.remove('active'));
+                const targetId = this.getAttribute('href').substring(1);
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
